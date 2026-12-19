@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iphone-installer"
+version = "1.0.0"
+description = "Sideload .ipa/.app onto a USB-connected iPhone and verify on-device."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "olltaterfx" }]
+keywords = ["iphone", "ipa", "sideload", "ios", "libimobiledevice"]
+dependencies = [
+    "pymobiledevice3>=10.0.4",
+    "Anisette>=1.2.4",
+    "srp>=1.0.22",
+    "cryptography>=44",
+    "wsproto>=1.2",
+    "certifi>=2024.1.1",
+    "zstandard>=0.22",
+    "requests>=2.31",
+]
+
+[project.scripts]
+iphone-install = "iphone_install.cli:main"
+iphone-install-menu = "iphone_install.menu:main"
+
+[tool.setuptools]
+packages = ["iphone_install"]
+
+[tool.setuptools.package-data]
+iphone_install = ["_vendor/IPASIDE_LICENSE.txt", "_vendor/NOTICE.txt"]
